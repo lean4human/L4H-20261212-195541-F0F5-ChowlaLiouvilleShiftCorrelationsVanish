@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included. At order zero the product would be empty and equal to one for each summation index.",
+      "clause": "positive-order",
+      "conclusion": "Each positive order has its own universal assertion over shift tuples and its own limit for each admissible tuple.",
+      "definitions": "The order is the number of indices in Fin k and therefore the number of factors in each correlation product.",
+      "dependencies": "Mathlib supplies the order on the natural numbers and the finite type Fin k, whose cardinality is k.",
+      "hypotheses": "The condition 1 ≤ k is equivalent to positivity of the natural number k.",
+      "nonvacuity": "For every positive order, taking the shifts to be the natural values of the indices of Fin k satisfies injectivity.",
+      "quantifiers": "The outer universal quantifier ranges over every natural number k and applies the correlation assertion at each positive value.",
+      "scope_and_credit": "Matomäki, Radziwiłł and Tao introduce the one point prime number theorem case and then state the conjecture for products of arbitrary order in equation (1-1) on page 2168. https://msp.org/ant/2015/9-9/ant-v9-n9-p04-p.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero shift is permitted. Allowing an equal pair in order two would give the constant product one throughout the summation interval.",
+      "clause": "fixed-distinct-shifts",
+      "conclusion": "The asserted limit applies to every admissible tuple separately. Any chosen tuple remains admissible at every sufficiently large cutoff.",
+      "definitions": "An injective function from Fin k to the natural numbers is an indexed tuple of k pairwise distinct nonnegative integer shifts.",
+      "dependencies": "The tuple representation uses Mathlib's finite index type and the ordinary function injectivity predicate.",
+      "hypotheses": "The codomain supplies nonnegativity, and injectivity supplies distinctness for each pair of different indices.",
+      "nonvacuity": "The shifts zero and one define an admissible two point tuple, so the consecutive ordinary correlation is part of the target.",
+      "quantifiers": "The function h is universally chosen outside the cutoff function, so an arbitrary tuple is fixed before the cutoff tends to infinity.",
+      "scope_and_credit": "Jaskari and Sachpazis explicitly state the fixed, distinct, nonnegative shift domain. Theorem 1.1 of Matomäki, Radziwiłł and Tao averages the absolute correlations over a shift box. For growing boxes, its bound makes the fraction of large correlations tend to zero while allowing exceptions at each cutoff. https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/chowla-conjecture-and-landausiegel-zeroes/515F3378450DED201A21E26BF801CEEB#con1-1 https://msp.org/ant/2015/9-9/ant-v9-n9-p04-p.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At argument one the prime-factor list is empty and the sign is one. No summation index evaluates the sign at argument zero.",
+      "clause": "liouville-sign",
+      "conclusion": "The resulting real number is exactly the Liouville sign at that argument and belongs to the set containing negative one and one.",
+      "definitions": "The exponent is the length of the natural number's prime-factor list, which counts factors with multiplicity, and its real base is negative one.",
+      "dependencies": "In the pinned Mathlib, cardFactors_apply gives the list length and liouville_apply gives the integer power on nonzero arguments. After the integer sign is cast to the reals, the upstream factor equals the factor used here.",
+      "hypotheses": "The summation index starts at one and each shift is nonnegative, which makes every argument of the Liouville sign positive.",
+      "nonvacuity": "An argument of four contributes exponent two, so repeated prime factors contribute twice to the count.",
+      "quantifiers": "For every summation index and every tuple index, the power is evaluated at the corresponding shifted argument.",
+      "scope_and_credit": "Complete multiplicativity in the introduction of Matomäki, Radziwiłł and Tao gives this sign formula. It also identifies the pointwise product with the sign of the product of the shifted integers. https://msp.org/ant/2015/9-9/ant-v9-n9-p04-p.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff one the mean is the single product at the first term. At cutoff zero the finite interval is empty and Lean's total real division gives zero.",
+      "clause": "arithmetic-mean",
+      "conclusion": "The computed value agrees with the frozen manuscript's unweighted mean for every positive integer cutoff.",
+      "definitions": "The summation interval contains exactly N terms at positive cutoff N. Each term is one finite product, and real division by N gives the ordinary arithmetic mean.",
+      "dependencies": "Mathlib's Finset.Icc includes both endpoints, Finset.univ indexes all the factors, and the cast of a positive natural cutoff into the reals makes division the real arithmetic operation.",
+      "hypotheses": "The same fixed shift tuple is used at each summation index, and the cutoff is positive throughout the tail defining the limit.",
+      "nonvacuity": "For order two and shifts zero and one, each summation term is the product of the signs at two consecutive integers.",
+      "quantifiers": "For each positive cutoff the sum visits all integers from one through the cutoff, with an inner product over all k tuple indices at each integer.",
+      "scope_and_credit": "Tao's Theorem 1.2 uses reciprocal index weights with logarithmic normalization for order two. Tao and Teräväinen's odd order Theorem 1.1 likewise uses the reciprocal index and the logarithm. Their weighted conclusions differ from the ordinary mean here. https://arxiv.org/pdf/1509.05422v4#page=2 https://arxiv.org/pdf/1710.02112v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Discarding the initial cutoff zero preserves the limit. For a real cutoff x, the summation has the same terms as at floor x and the ratio of floor x to x tends to one.",
+      "clause": "limit-zero",
+      "conclusion": "The asserted real limit is zero, which is equivalent to the ordinary correlation sum being little-o of the cutoff.",
+      "definitions": "The atTop filter on the naturals sends the cutoff to infinity, and nhds of real zero defines the required limit value.",
+      "dependencies": "Mathlib supplies the natural atTop filter, the real neighbourhood filter and the definition of Filter.Tendsto. The frozen definition states the proposition directly.",
+      "hypotheses": "The limit uses the ordinary correlation mean under the positive order and injectivity assumptions. Every large enough cutoff is in its domain.",
+      "nonvacuity": "For order one, translating the summation interval by a fixed shift changes at most twice that shift's size in endpoint terms, each of magnitude one. The usual one point prime number theorem limit therefore gives the translated case.",
+      "quantifiers": "For each fixed admissible tuple and each positive tolerance, the real absolute correlation mean must lie below the tolerance at every sufficiently large natural cutoff.",
+      "scope_and_credit": "Tao and Teräväinen's Corollary 1.14 keeps the shifts fixed and gives ordinary limits for odd orders and order two outside a set of cutoffs of logarithmic density zero. Pilatte's Theorem 1.1 sharpens the logarithmic estimate for consecutive shifts and Remark 2.8 improves the estimate outside an exceptional set of scales. The frozen limit requires all sufficiently large cutoffs for each tolerance. https://arxiv.org/pdf/1809.02518v2#page=8 https://arxiv.org/html/2310.19357v3#S1.Thmtheorem1 https://arxiv.org/html/2310.19357v3#S2.Thmtheorem8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb26bb27021234cfa9508820dfcffd8a901ea4f7ba4b5a7982f5350aebc738ba",
+  "repository": "lean4human/L4H-20261212-195541-F0F5-ChowlaLiouvilleShiftCorrelationsVanish",
+  "reviewer_operation": "site-review-CP8WbVW0M5nn7lBxRlPm3PmEk95he23sh_yg9aKNbKo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1104-006 entry asks about ordinary multipoint Liouville averages at fixed distinct shifts. Matomäki, Radziwiłł and Tao give the product and the ordinary little-o conclusion in equation (1-1) on page 2168. Jaskari and Sachpazis, Conjecture 1.1, supplies the explicit fixed nonnegative shift domain. If natural shifts in the former source start at one, adding one to every shift moves only two bounded endpoint terms and leaves the limiting mean unchanged. The fixed Lean declaration ChowlaLiouvilleConjecture.chowla_liouville_conjecture at commit 9bc65daced6ad17f08f3fada894af359ce75c38b has this same domain, product, normalization and limit. Its proof body is sorry. https://msp.org/ant/2015/9-9/ant-v9-n9-p04-p.pdf#page=4 https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/chowla-conjecture-and-landausiegel-zeroes/515F3378450DED201A21E26BF801CEEB#con1-1 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/ChowlaLiouvilleConjecture.lean\n\nThe 1965 Gordon and Breach edition of Chowla's book is bibliographically confirmed. The page 96 scan is access restricted, so the exact wording on that page remains unverified. Browning, Sofos and Teräväinen independently state the polynomial version in Section 1.2 and cite Chowla's 1965 book. That version predicts cancellation for the Liouville function of an integer polynomial whose value is sampled along the positive integers, provided it has no representation as a constant times a polynomial square. For any tuple in this task, the product of the shifted linear factors has a simple root at the negative of each shift, so it satisfies the polynomial condition. The polynomial takes positive values at positive integers, and complete multiplicativity turns its Liouville value into precisely the target product. The frozen source attributes the conjecture to Chowla and identifies the two modern statements as the exact locators for the target. https://archive.org/details/riemannhypothesi0000chow/page/96/mode/2up https://arxiv.org/pdf/2212.10373v2#page=4\n\nThe revision 3 references record the known results as partial evidence. The prime number theorem gives order one. The shift box estimate allows exceptional shifts, the logarithmic results change the weights in the summation, and the ordinary results at almost all scales allow exceptional cutoff values. Pilatte explicitly reports the ordinary conjecture open for orders at least two in Section 1.1 of the cited version. The September 2026 journal record still identifies the result as a logarithmic bound. The supplied references support no full proof or disproof role for the frozen target. https://arxiv.org/html/2310.19357v3#S1.SS1.p2 https://doi.org/10.1090/jams/1084\n\nXiao's January 2026 preprint claim does not establish the binary specialization in the accessible version. In Section 5, take the polynomial to be the product of n and its successor. For a prime modulus p the root representatives in the interval from one through p are p minus one and p. For each fixed real z strictly between zero and one, the coefficient in (5.14) therefore tends to negative one along prime moduli, since p times z to the power p minus one tends to zero. The sum of the absolute coefficients required in (5.11) diverges. The May revision's available abstract repeats the proof claim and its full argument was unavailable for this review. https://doi.org/10.20944/preprints202601.0277.v1 https://doi.org/10.20944/preprints202601.0277.v2\n\nThe English and Chinese statement and assumption fields match the frozen manuscript. KaTeX 0.19.1 parsed all three formula occurrences in each statement and all seven in each assumptions field using the frozen source strings.",
+  "source_digest": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6",
+  "target_id": "proposition"
+}
