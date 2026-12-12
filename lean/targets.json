@@ -31,8 +31,8 @@
         "locator": "An averaged form of Chowla’s conjecture, page 2168, equation 1-1. The nonnegative fixed shifts are explicit in The Chowla conjecture and Landau–Siegel zeroes, Conjecture 1.1.",
         "path": "README.md",
         "prior_credit": "Chowla is credited with the conjecture. The prime number theorem implies the one-point case. Matomäki, Radziwiłł and Tao proved cancellation averaged over shifts. Tao proved the logarithmically averaged two-point case, and Tao and Teräväinen proved the logarithmically averaged odd-order cases and obtained unweighted limits at almost all scales for odd orders and order two. Pilatte sharpened the logarithmic bound for consecutive shifts and the quantitative estimate at almost all scales.",
-        "revision": "29fe8597190f7a73244c26a1cf623b3911e0d049",
-        "sha256": "24d787337dd3d160ada4e51482ea51c94d61fcad95a9dd0cc8df80c0464eaf92"
+        "revision": "f5f7f3a40982c25b1663a2abace7d2a35a30baa1",
+        "sha256": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6"
       },
       "state": "preparing",
       "target_digest": "044efb27738b20fd8af8380b62a075fcd4113d55a483c1704c5eb847577fdffb"
