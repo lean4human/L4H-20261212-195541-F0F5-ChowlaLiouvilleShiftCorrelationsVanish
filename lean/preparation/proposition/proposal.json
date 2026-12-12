@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any positive integer $k$",
+      "id": "positive-order",
+      "lean_fragment": "∀ (k : ℕ), 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any fixed, pairwise distinct nonnegative integers $h_1,\\ldots,h_k$",
+      "id": "fixed-distinct-shifts",
+      "lean_fragment": "∀ (h : Fin k → ℕ), Function.Injective h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, define the Liouville function by $\\lambda(m)=(-1)^{\\Omega(m)}$, where $\\Omega(m)$ counts the prime factors of $m$ with multiplicity and $\\Omega(1)=0$.",
+      "id": "liouville-sign",
+      "lean_fragment": "(-1 : ℝ) ^ (n + h i).primeFactorsList.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{N}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)",
+      "id": "arithmetic-mean",
+      "lean_fragment": "(Finset.sum (Finset.Icc (1 : ℕ) N) (fun n =>\n          Finset.prod Finset.univ (fun i : Fin k =>\n            (-1 : ℝ) ^ (n + h i).primeFactorsList.length))) / (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)=0.$$",
+      "id": "limit-zero",
+      "lean_fragment": "Filter.Tendsto\n      (fun N : ℕ =>\n        (Finset.sum (Finset.Icc (1 : ℕ) N) (fun n =>\n          Finset.prod Finset.univ (fun i : Fin k =>\n            (-1 : ℝ) ^ (n + h i).primeFactorsList.length))) / (N : ℝ))\n      Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5f7f3a40982c25b1663a2abace7d2a35a30baa1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes any positive order and any tuple of distinct nonnegative shifts, forms the product of the corresponding Liouville signs at each positive integer, and asks for the ordinary mean to converge to zero along all integer cutoffs.",
+      "credit": "Sarvadaman Chowla is credited with the conjecture. Kaisa Matomäki, Maksym Radziwiłł and Terence Tao stated the fixed-shift form and proved cancellation averaged over shifts. Terence Tao proved the logarithmic two-point case. Tao and Joni Teräväinen proved the logarithmic odd-order cases and the ordinary limits at almost all scales for odd orders and order two. Cédric Pilatte sharpened the logarithmic and almost all scales estimates for consecutive shifts.",
+      "motivation": "The Liouville function records the parity of the number of prime factors. This conjecture tests whether those signs behave like independent fair signs at any finite set of distinct fixed translates.",
+      "statement": "For any positive integer $k$ and any fixed, pairwise distinct nonnegative integers $h_1,\\ldots,h_k$, does the following limit hold?\n\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)=0.$$",
+      "title": "Chowla’s conjecture on correlations of the Liouville function"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个正整数阶和每组固定互异的非负整数平移，在每个正整数处计算相应 Liouville 符号的乘积，并要求普通均值沿全部整数截点趋于零。",
+      "credit": "这一猜想归功于 Sarvadaman Chowla。Kaisa Matomäki、Maksym Radziwiłł 和 Terence Tao 写出固定平移形式并证明了平移平均下的消去。Tao 证明了二点对数平均情形。Tao 和 Joni Teräväinen 证明了奇数阶对数平均情形，以及奇数阶和二阶在几乎所有尺度上的普通均值极限。Cédric Pilatte 改进了相邻平移的对数平均估计和几乎所有尺度上的估计。",
+      "motivation": "Liouville 函数记录素因子总数的奇偶性。这个猜想检验任意有限组固定互异平移处的符号是否表现得像独立且等概率的正负号。",
+      "statement": "对任意正整数 $k$ 和任意固定且两两不同的非负整数 $h_1,\\ldots,h_k$，以下极限等式是否成立？\n\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n=1}^{N}\\prod_{i=1}^{k}\\lambda(n+h_i)=0.$$",
+      "title": "Liouville 函数相关性的 Chowla 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-195541-F0F5-ChowlaLiouvilleShiftCorrelationsVanish",
+  "review_scope": {
+    "boundary_cases": "The target allows zero as a shift. The condition on the order excludes the empty product, whose average would be one. The cutoff zero occurs only as an initial natural input. Its sum is empty, its division is total in Lean, and the atTop limit depends only on an eventual tail.",
+    "correspondence": {
+      "conclusion": "The real average of the products over the positive integers up through the cutoff tends to zero. Dividing the sources' little-o estimate by the cutoff gives precisely this limit.",
+      "correspondence": "The natural order and the injective function from Fin k to the naturals encode the same tuple as the prose, with the index renumbered from zero. The closed integer interval from one through the cutoff supplies exactly the positive summation indices. The real-valued division and limit agree with both language versions.",
+      "definitions": "At a positive argument, the Liouville sign is negative one raised to the number of prime factors counted with multiplicity. The factor list is empty at one. Complete multiplicativity identifies the product of signs with the Liouville sign of the product of the shifted arguments.",
+      "hypotheses": "Both language versions and the Lean proposition require a positive integer order and pairwise distinct nonnegative shifts held fixed throughout each limit.",
+      "reviewer": "site-review-CP8WbVW0M5nn7lBxRlPm3PmEk95he23sh_yg9aKNbKo",
+      "scope": "The frozen target is the full fixed translate conjecture posed in the 1104-006 entry. Its polynomials are products of distinct monic linear factors. The polynomial formulation also allows other polynomials, and Tao's affine formulation also allows varying positive slopes. https://arxiv.org/pdf/2212.10373v2#page=4 https://arxiv.org/pdf/1509.05422v4#page=1",
+      "source_statement": "Equation (1-1) on page 2168 of Matomäki, Radziwiłł and Tao gives the ordinary sum of Liouville products for distinct shifts as little-o of the cutoff. Jaskari and Sachpazis state the version with distinct fixed nonnegative shifts explicitly in Conjecture 1.1. https://msp.org/ant/2015/9-9/ant-v9-n9-p04-p.pdf#page=4 https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/chowla-conjecture-and-landausiegel-zeroes/515F3378450DED201A21E26BF801CEEB#con1-1"
+    },
+    "dependencies": "Mathlib supplies the prime-factor list, the finite interval, the real arithmetic, and the filters used by the target. Its cardFactors_apply identifies the list length with the prime-factor count, and liouville_apply gives the same power of negative one at every nonzero natural argument. The pinned upstream file declares the open proposition with sorry. The correspondence check uses the frozen Lean text and the pinned Mathlib definitions.",
+    "domains": "The order, shifts, cutoff and summation indices are natural numbers. The index set Fin k has exactly k elements, every shifted argument in the sum is positive, and each summand and average is real.",
+    "nonvacuity": "The tuple given by the natural values of the elements of Fin k is injective for every positive k. The case of one shift follows from the prime number theorem by moving finitely many endpoint terms. The admissible pair zero and one already gives the ordinary consecutive two point case.",
+    "preparer": "site-publication-f5f7f3a40982c25b1663a2abace7d2a35a30baa1",
+    "reviewer": "site-review-CP8WbVW0M5nn7lBxRlPm3PmEk95he23sh_yg9aKNbKo",
+    "source_sha256": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6",
+    "target_digest": "044efb27738b20fd8af8380b62a075fcd4113d55a483c1704c5eb847577fdffb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sarvadaman Chowla"
+    ],
+    "locator": "An averaged form of Chowla’s conjecture, page 2168, equation 1-1. The nonnegative fixed shifts are explicit in The Chowla conjecture and Landau–Siegel zeroes, Conjecture 1.1.",
+    "path": "README.md",
+    "prior_credit": "Chowla is credited with the conjecture. The prime number theorem implies the one-point case. Matomäki, Radziwiłł and Tao proved cancellation averaged over shifts. Tao proved the logarithmically averaged two-point case, and Tao and Teräväinen proved the logarithmically averaged odd-order cases and obtained unweighted limits at almost all scales for odd orders and order two. Pilatte sharpened the logarithmic bound for consecutive shifts and the quantitative estimate at almost all scales.",
+    "revision": "f5f7f3a40982c25b1663a2abace7d2a35a30baa1",
+    "sha256": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6"
+  },
+  "source_digest": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6",
+  "sources": {
+    "README.md": {
+      "sha256": "86e90899a5bf4d1dee3b289cd465f2351a0ef6e4f2c92c15b4a98bec5e6f88c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (k : ℕ), 1 ≤ k →\n  ∀ (h : Fin k → ℕ), Function.Injective h →\n    Filter.Tendsto\n      (fun N : ℕ =>\n        (Finset.sum (Finset.Icc (1 : ℕ) N) (fun n =>\n          Finset.prod Finset.univ (fun i : Fin k =>\n            (-1 : ℝ) ^ (n + h i).primeFactorsList.length))) / (N : ℝ))\n      Filter.atTop (nhds (0 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "044efb27738b20fd8af8380b62a075fcd4113d55a483c1704c5eb847577fdffb"
+  },
+  "target_id": "proposition"
+}
